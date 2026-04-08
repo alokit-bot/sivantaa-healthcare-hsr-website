@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/sivantaa-healthcare-hsr-website/static/css/main.2e7093cc.css",
+    "main.js": "/sivantaa-healthcare-hsr-website/static/js/main.a8646710.js",
+    "index.html": "/sivantaa-healthcare-hsr-website/index.html",
+    "main.2e7093cc.css.map": "/sivantaa-healthcare-hsr-website/static/css/main.2e7093cc.css.map",
+    "main.a8646710.js.map": "/sivantaa-healthcare-hsr-website/static/js/main.a8646710.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2e7093cc.css",
+    "static/js/main.a8646710.js"
+  ]
+}
