@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MapPin, Clock, Star, Menu, X, ChevronDown, Stethoscope, Home as HomeIcon, TestTube, Calendar, Shield, Award, Users, ArrowRight } from 'lucide-react';
+import { Phone, MapPin, Clock, Star, Menu, X, ChevronDown, Stethoscope, Home as HomeIcon, TestTube, Calendar, Shield, Award, Users, ArrowRight, CheckCircle, Heart, Zap, Target, Mail } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import {
@@ -122,6 +122,29 @@ const HomePage = () => {
     {
       question: 'Do you accept insurance?',
       answer: 'Yes, we accept most major health insurance plans. Please contact us with your insurance details for verification.'
+    }
+  ];
+
+  const whyChooseUs = [
+    {
+      icon: Shield,
+      title: 'Certified Professionals',
+      description: 'All our doctors and medical staff are highly qualified, certified, and experienced in their specialties.'
+    },
+    {
+      icon: Heart,
+      title: 'Patient-Centric Care',
+      description: 'Your comfort and health are our top priorities. We provide personalized care tailored to your needs.'
+    },
+    {
+      icon: Zap,
+      title: 'Quick & Convenient',
+      description: 'Same-day reports, 24/7 availability, and doorstep services designed to save your valuable time.'
+    },
+    {
+      icon: Target,
+      title: 'Accurate Diagnostics',
+      description: 'State-of-the-art equipment and stringent quality controls ensure precise and reliable results.'
     }
   ];
 
@@ -294,7 +317,7 @@ const HomePage = () => {
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">Delivering excellence in healthcare services for over a decade</p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">
                 Sivantaa Healthcare has been a trusted name in HSR Layout, Bengaluru, providing comprehensive healthcare solutions that combine modern technology with personalized care. Our mission is to make quality healthcare accessible and convenient for everyone.
@@ -343,50 +366,104 @@ const HomePage = () => {
               </div>
             </div>
           </div>
+
+          {/* Why Choose Us */}
+          <div className="mt-20">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Why Choose Sivantaa Healthcare?</h3>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">Experience the difference of truly patient-centered healthcare</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {whyChooseUs.map((item, index) => (
+                <div key={index} className="text-center group">
+                  <div className="relative inline-block mb-6">
+                    <div className="w-20 h-20 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <item.icon className="w-10 h-10 text-white" strokeWidth={2} />
+                    </div>
+                    <div className="absolute inset-0 bg-emerald-400 rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                  </div>
+                  <h4 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h4>
+                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-emerald-50">
-        <div className="max-w-7xl mx-auto">
+      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-emerald-50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+        <div className="max-w-7xl mx-auto relative">
           <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-emerald-100 px-4 py-2 rounded-full mb-4">
+              <Stethoscope className="w-4 h-4 text-emerald-600" />
+              <span className="text-sm font-semibold text-emerald-700">Our Expertise</span>
+            </div>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Our Services</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive healthcare solutions tailored to your needs</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white overflow-hidden">
-                <CardContent className="p-8">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                      <service.icon className="w-8 h-8 text-white" strokeWidth={2} />
+              <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white overflow-hidden relative">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-400/10 to-teal-500/10 rounded-bl-full transform translate-x-8 -translate-y-8"></div>
+                <CardContent className="p-8 relative">
+                  <div className="flex items-start space-x-4 mb-6">
+                    <div className="relative">
+                      <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <service.icon className="w-8 h-8 text-white" strokeWidth={2} />
+                      </div>
+                      <div className="absolute inset-0 bg-emerald-400 rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
                     </div>
                     <div className="flex-1">
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">{service.title}</h3>
-                      <p className="text-emerald-600 font-semibold mb-4">{service.price}</p>
+                      <div className="inline-flex items-center space-x-2 bg-emerald-50 px-3 py-1 rounded-lg">
+                        <span className="text-emerald-700 font-bold text-lg">{service.price}</span>
+                      </div>
                     </div>
                   </div>
-                  <p className="text-gray-600 mt-4 leading-relaxed">{service.description}</p>
-                  <ul className="mt-6 space-y-3">
+                  <p className="text-gray-600 leading-relaxed mb-6">{service.description}</p>
+                  <div className="space-y-3 mb-6">
                     {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-gray-700">
+                      <div key={idx} className="flex items-center text-gray-700">
                         <div className="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                          <div className="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                          <CheckCircle className="w-3 h-3 text-emerald-600" />
                         </div>
-                        {feature}
-                      </li>
+                        <span className="font-medium">{feature}</span>
+                      </div>
                     ))}
-                  </ul>
-                  <a href="tel:+919145558883" className="mt-6 inline-block">
-                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white transition-colors duration-200">
-                      Book Now
+                  </div>
+                  <a href="tel:+919145558883" className="inline-block w-full">
+                    <Button className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                      Book This Service
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </a>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-4xl font-bold text-emerald-600 mb-2">10+</div>
+              <div className="text-gray-600">Years Experience</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-emerald-600 mb-2">50k+</div>
+              <div className="text-gray-600">Happy Patients</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-emerald-600 mb-2">24/7</div>
+              <div className="text-gray-600">Available</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-emerald-600 mb-2">4.8★</div>
+              <div className="text-gray-600">Patient Rating</div>
+            </div>
           </div>
         </div>
       </section>
@@ -395,8 +472,12 @@ const HomePage = () => {
       <section id="gallery" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Our Facility</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">State-of-the-art healthcare infrastructure</p>
+            <div className="inline-flex items-center space-x-2 bg-emerald-100 px-4 py-2 rounded-full mb-4">
+              <Award className="w-4 h-4 text-emerald-600" />
+              <span className="text-sm font-semibold text-emerald-700">Our Facility</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">State-of-the-Art Healthcare</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Experience world-class medical infrastructure and comfortable environment</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -410,51 +491,95 @@ const HomePage = () => {
                   alt={`Gallery ${index + 1}`}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/70 via-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8">
+                  <div className="text-white text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                    <p className="text-lg font-semibold">Sivantaa Healthcare</p>
+                    <p className="text-sm text-emerald-200">Professional Care</p>
+                  </div>
+                </div>
               </div>
             ))}
+          </div>
+
+          {/* Certifications Banner */}
+          <div className="mt-16 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-8 md:p-12">
+            <div className="grid md:grid-cols-3 gap-8 items-center">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                  <Shield className="w-8 h-8 text-emerald-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">ISO 9001:2015</h4>
+                <p className="text-gray-600 text-sm">Certified Quality Standards</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                  <Award className="w-8 h-8 text-emerald-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">NABL Accredited</h4>
+                <p className="text-gray-600 text-sm">Accurate Lab Results</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                  <Users className="w-8 h-8 text-emerald-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Experienced Team</h4>
+                <p className="text-gray-600 text-sm">Expert Medical Professionals</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-50 to-teal-50">
-        <div className="max-w-7xl mx-auto">
+      <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-50 to-teal-50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+        <div className="max-w-7xl mx-auto relative">
           <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full mb-4 shadow-sm">
+              <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+              <span className="text-sm font-semibold text-gray-700">4.8 Rating • 605+ Reviews</span>
+            </div>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">What Our Patients Say</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Real experiences from our valued patients</p>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Real experiences from our valued patients across Bengaluru</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card key={index} className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                 <CardContent className="p-8">
                   <div className="flex items-center space-x-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                     ))}
                   </div>
-                  <p className="text-gray-700 leading-relaxed mb-6 italic">"{testimonial.text}"</p>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                      <p className="text-sm text-gray-500">{testimonial.date}</p>
+                  <p className="text-gray-700 leading-relaxed mb-6 text-lg italic">"{testimonial.text}"</p>
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-lg">{testimonial.name.charAt(0)}</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                        <p className="text-sm text-gray-500">{testimonial.date}</p>
+                      </div>
                     </div>
+                    <CheckCircle className="w-6 h-6 text-emerald-500" />
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="text-center">
             <a
               href="https://www.google.com/maps/search/?api=1&query=Sivantaa+Healthcare+HSR+Layout+Bengaluru"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
             >
-              Read More Reviews on Google
-              <ArrowRight className="w-4 h-4 ml-2" />
+              <Button variant="outline" size="lg" className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 text-lg px-8">
+                Read More Reviews on Google
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
             </a>
           </div>
         </div>
@@ -484,66 +609,118 @@ const HomePage = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-600 to-teal-700 text-white">
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-emerald-100 max-w-3xl mx-auto">We're here to help you with all your healthcare needs</p>
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">We're here to help you with all your healthcare needs</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-white/10 backdrop-blur-lg border-0 text-white hover:bg-white/20 transition-colors duration-300">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Call Us</h3>
-                <a href="tel:+919145558883" className="text-lg hover:text-emerald-200 transition-colors">
-                  +91 91455 58883
-                </a>
-                <p className="text-sm text-emerald-100 mt-2">Open Daily</p>
-              </CardContent>
-            </Card>
+          <div className="grid lg:grid-cols-2 gap-12 mb-16">
+            {/* Contact Cards */}
+            <div className="space-y-6">
+              <Card className="border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 hover:shadow-lg">
+                <CardContent className="p-8">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Phone className="w-7 h-7 text-white" strokeWidth={2} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">Call Us</h3>
+                      <a href="tel:+919145558883" className="text-2xl font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">
+                        +91 91455 58883
+                      </a>
+                      <p className="text-gray-600 mt-2">Available 24/7 for consultations</p>
+                      <a href="tel:+919145558883">
+                        <Button className="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white">
+                          <Phone className="w-4 h-4 mr-2" />
+                          Call Now
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-white/10 backdrop-blur-lg border-0 text-white hover:bg-white/20 transition-colors duration-300">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Visit Us</h3>
-                <p className="text-lg">HSR Layout</p>
-                <p className="text-emerald-100">Bengaluru, Karnataka</p>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Sivantaa+Healthcare+HSR+Layout+Bengaluru"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-3 text-sm hover:text-emerald-200 transition-colors underline"
-                >
-                  Get Directions
-                </a>
-              </CardContent>
-            </Card>
+              <Card className="border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 hover:shadow-lg">
+                <CardContent className="p-8">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <MapPin className="w-7 h-7 text-white" strokeWidth={2} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">Visit Us</h3>
+                      <p className="text-lg text-gray-700 font-medium">HSR Layout</p>
+                      <p className="text-gray-600">Bengaluru, Karnataka</p>
+                      <a
+                        href="https://www.google.com/maps/search/?api=1&query=Sivantaa+Healthcare+HSR+Layout+Bengaluru"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Button variant="outline" className="mt-4 border-emerald-600 text-emerald-600 hover:bg-emerald-50">
+                          <MapPin className="w-4 h-4 mr-2" />
+                          Get Directions
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-white/10 backdrop-blur-lg border-0 text-white hover:bg-white/20 transition-colors duration-300">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Clock className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Working Hours</h3>
-                <p className="text-lg">Open Daily</p>
-                <p className="text-emerald-100">24/7 Online Consultation</p>
-                <p className="text-sm text-emerald-100 mt-2">Emergency Services Available</p>
-              </CardContent>
-            </Card>
+              <Card className="border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 hover:shadow-lg">
+                <CardContent className="p-8">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Clock className="w-7 h-7 text-white" strokeWidth={2} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">Working Hours</h3>
+                      <p className="text-lg text-gray-700 font-medium">Open Daily</p>
+                      <p className="text-gray-600">24/7 Online Consultation</p>
+                      <p className="text-sm text-emerald-600 mt-3 font-medium">
+                        <CheckCircle className="w-4 h-4 inline mr-1" />
+                        Emergency Services Available
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Map */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl h-[500px]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.1!2d77.638!3d12.912!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU0JzQzLjIiTiA3N8KwMzgnMTYuOCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Sivantaa Healthcare Location"
+                className="absolute inset-0"
+              ></iframe>
+            </div>
           </div>
 
-          <div className="mt-16 text-center">
-            <a href="tel:+919145558883">
-              <Button size="lg" className="bg-white text-emerald-600 hover:bg-emerald-50 text-lg px-12 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                <Phone className="w-5 h-5 mr-2" />
-                Book Your Appointment Now
-              </Button>
-            </a>
+          {/* CTA Banner */}
+          <div className="relative bg-gradient-to-r from-emerald-600 to-teal-700 rounded-3xl p-12 text-center overflow-hidden">
+            <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+            <div className="relative z-10">
+              <h3 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+                Ready to Take Care of Your Health?
+              </h3>
+              <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
+                Book your consultation today and experience quality healthcare at your doorstep
+              </p>
+              <a href="tel:+919145558883">
+                <Button size="lg" className="bg-white text-emerald-600 hover:bg-emerald-50 text-lg px-12 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                  <Phone className="w-5 h-5 mr-2" />
+                  Book Your Appointment Now
+                </Button>
+              </a>
+              <p className="text-emerald-100 mt-4 text-sm">Or call us at +91 91455 58883</p>
+            </div>
           </div>
         </div>
       </section>
